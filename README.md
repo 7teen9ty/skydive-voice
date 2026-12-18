@@ -1,12 +1,23 @@
-# Skydive Voice Multi
+# Skydive Voice
 
 **[English](#english) · [Русский](#русский)**
 
+| Mode / Режим | Start / Запуск | Features / Возможности |
+| --- | --- | --- |
+| **[Output 1.2](Output/README.md)** · macOS 14.4+ | `Output/Build.command` → `Skydive Voice Output.app` | Finder, Skydive window detection, whole window or display, Apple Voice or local Qwen. [Инструкция на русском](Output/README.md#русский). |
+| **Multi** · macOS 14+ | `Launch.command` | Terminal, selected region, system voices, languages and ru/en routing. Выделенная область, системные голоса и переключение ru/en. |
+
+Both modes build locally from source. The original Multi commands are unchanged. Output can use Apple Voice without Python. To build it once from Terminal, run `bash voice build-output`. For the Output CLI, use `bash voice output`.
+
+Оба режима собираются из исходников. Прежние команды Multi сохранены. В Output для Apple Voice не нужен Python. Соберите приложение один раз командой `bash voice build-output` или откройте `Output/Build.command` в Finder. Для запуска Output в Terminal используйте `bash voice output`.
+
 ## English
+
+### Multi
 
 Skydive Voice Multi reads changing text aloud from a region you select in a single macOS window. For example, it can follow a reply as it appears word by word. It reads the original text without translating it. This unofficial development version is based on Skydive Voice Fast.
 
-> **macOS testing pending.** Building and running Multi on a Mac have not yet been verified.
+> Multi's build, language list and C++ tests were checked on macOS 26.5. The interactive region and speech flow still needs a separate live check.
 
 ### First run
 
@@ -63,7 +74,7 @@ The table shows **simulated milliseconds** from the first frame until a passage 
 | 150 | 400 / 400 | 650 / 650 |
 | 400 | 840 / 840 | 1280 / 1280 |
 
-The C++ tests cover language and voice selection, empty input, simulated error states, repeats, a busy voice, and window filtering. Building `Reader.mm`, launching from Finder, available locales, screen capture, Vision, and speech synthesis still need verification on the target macOS versions. AppKit's `NSSpeechSynthesizer` is deprecated and may offer a limited set of voices.
+The C++ tests cover language and voice selection, empty input, simulated error states, repeats, a busy voice, and window filtering. Use a controlled window to verify Multi capture and speech on your Mac. AppKit's `NSSpeechSynthesizer` is deprecated and may offer a limited set of voices.
 
 To compare versions on the same Mac, run `bash voice timing` in Fast and Multi one at a time using the same text and region. Compare the polling interval, window lookup, capture, OCR, time waiting for stable text and an idle voice, the synthesis call, and `tts_first_word_ms`. That last value tracks the first-word callback. It cannot tell you when the sound actually became audible.
 
@@ -73,15 +84,17 @@ To compare versions on the same Mac, run `bash voice timing` in Fast and Multi o
 
 The project's code and documentation use the [MIT License](LICENSE). System components are distributed separately under their own terms. See [third-party components](THIRD_PARTY.md) (in Russian). Skydive Voice Multi is an independent project with no official affiliation with Apple or OpenAI.
 
-[Back to top](#skydive-voice-multi) · [Читать на русском](#русский)
+[Back to top](#skydive-voice) · [Читать на русском](#русский)
 
 ## Русский
 
 [Read in English](#english)
 
+### Multi
+
 Skydive Voice Multi — неофициальная утилита для macOS. Она читает вслух меняющийся текст в выбранной области одного окна. Например, так можно слушать ответ, который появляется по словам. Утилита читает текст на языке оригинала без перевода. Это версия в разработке на основе Skydive Voice Fast.
 
-> **Сборка и запуск Multi на macOS пока не проверены.**
+> На macOS 26.5 проверены сборка Multi, список языковых пар и тесты C++. Живую проверку чтения выделенной области следует провести отдельно.
 
 ### Первый запуск
 
@@ -132,7 +145,7 @@ Gate.hpp совпадает с Fast. Тест воспроизводит оди�
 | 150 | 400 / 400 | 650 / 650 |
 | 400 | 840 / 840 | 1280 / 1280 |
 
-В таблице показано **модельное время** в миллисекундах от первого кадра до выдачи фрагмента. Фактическую задержку звука на Mac не измеряли. Тесты C++ проверяют правила выбора, пустой ввод, ошибки по моделируемым статусам, повторы, занятый голос и фильтр окна. Сборку `Reader.mm`, запуск из Finder, доступные локали, захват, Vision и синтез речи ещё предстоит проверить на целевых версиях macOS. Класс `NSSpeechSynthesizer` из AppKit устарел и может предлагать ограниченный набор голосов.
+В таблице показано **модельное время** в миллисекундах от первого кадра до выдачи фрагмента. Фактическую задержку звука на Mac не измеряли. Тесты C++ проверяют правила выбора, пустой ввод, ошибки по моделируемым статусам, повторы, занятый голос и фильтр окна. Для проверки захвата и озвучивания Multi используйте окно с контрольной фразой. Класс `NSSpeechSynthesizer` из AppKit устарел и может предлагать ограниченный набор голосов.
 
 Для сравнения на одном Mac выполните `bash voice timing` в обеих копиях по очереди на одинаковом тексте и области. Сравните период, поиск окна, захват, OCR, ожидание стабильности и освобождения голоса, вызов синтеза и `tts_first_word_ms`. Последнее поле зависит от обратного вызова первого слова и не измеряет физическое начало звука.
 
@@ -142,8 +155,4 @@ Gate.hpp совпадает с Fast. Тест воспроизводит оди�
 
 Код и документация проекта распространяются по [лицензии MIT](LICENSE). Системные компоненты поставляются отдельно на собственных условиях. Подробнее о них — в [описании сторонних компонентов](THIRD_PARTY.md). Skydive Voice Multi — независимый проект без официальной связи с Apple или OpenAI.
 
-[Наверх](#skydive-voice-multi) · [Read in English](#english)
-# skydive-voice
-# skydive-voice
-# skydive-voice
-# skydive-voice
+[Наверх](#skydive-voice) · [Read in English](#english)

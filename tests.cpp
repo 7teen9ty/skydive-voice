@@ -22,8 +22,17 @@ int replay(const Trace& trace, int work, int period, const string& expected) {
         auto delta = gate.poll(trace[pos].second,(t+work)/1000.);
         if (delta.empty()) continue;
         if (multi) {
+            // C++17 still provides this test-only UTF-8 converter. Keep
+            // -Werror for everything else, including production headers.
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#endif
             std::wstring_convert<std::codecvt_utf8_utf16<char16_t>,char16_t> conv;
             assert(lang::choose(conv.from_bytes(delta),true)==lang::Route::primary);
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
         }
         if (first<0) first=t+work;
         if (!spoken.empty()) spoken+=" ";

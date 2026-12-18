@@ -1,0 +1,5 @@
+(version 1)
+(allow default)
+; Deny external IP traffic for the local speech worker and its subprocesses.
+(deny network-outbound (remote ip "*:*"))
+(deny network-inbound (local ip "*:*"))

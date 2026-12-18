@@ -4,3 +4,22 @@
 *.log
 .env*
 .build.*/
+
+# Local macOS builds and development files
+*.app/
+*.dSYM/
+*.o
+*.bundle
+*.xcuserstate
+*.py[cod]
+__pycache__/
+.venv/
+.cache/
+# Optional, externally provisioned speech data
+model/
+Previews/
+*.safetensors
+*.wav
+*.aiff
+*.pem
+*.key
