@@ -1,0 +1,31 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+umask 077
+ulimit -c 0
+if (( $# > 1 )); then exit 2; fi
+case "${1:-start}" in
+  help|--help|-h) echo "bash voice [start|list|timing|demo|test|help]"; exit 0 ;;
+  test|start|list|timing|demo) ;;
+  *) echo "См. bash voice help" >&2; exit 2 ;;
+esac
+if [[ $(uname -s) == Darwin ]]; then
+  if (( $(sw_vers -productVersion | cut -d. -f1) < 14 )); then
+    echo "Нужна macOS 14 или новее." >&2; exit 1
+  fi
+  if ! /usr/bin/xcode-select -p >/dev/null 2>&1 || ! /usr/bin/xcrun --find clang++ >/dev/null 2>&1; then
+    echo "Нужны уже настроенные Apple Command Line Tools с clang++. См. README." >&2; exit 1
+  fi
+elif [[ ${1:-start} != test ]]; then
+  echo 'Для захвата и речи нужна macOS 14+.' >&2; exit 1
+fi
+build=$(mktemp -d ./.build.XXXXXXXX)
+trap 'rm -f "$build/reader" "$build/tests"; rmdir "$build"' EXIT
+if [[ ${1:-start} == test ]]; then
+  c++ -std=c++17 -Wall -Wextra -Werror tests.cpp -o "$build/tests"
+  "$build/tests"
+else
+  /usr/bin/xcrun clang++ -std=c++17 -fobjc-arc -mmacosx-version-min=14.0 -Wno-deprecated-declarations \
+    Reader.mm -framework AppKit -framework ScreenCaptureKit -framework CoreGraphics -framework Vision -o "$build/reader"
+  "$build/reader" "${1:-start}"
+fi
