@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="168" viewBox="0 0 840 168"
+     role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Как начать чтение в Skydive Voice MLX</title>
+  <desc id="desc">Выберите Qwen · Sohee и нажмите «Выбрать источник…». Покажите в Skydive фразу «Проверка окна» и нажмите «Найти вывод Skydive». Сверьте фрагмент и нажмите «Начать с логами».</desc>
+  <rect width="840" height="168" rx="20" fill="#edf3fb"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <g fill="#fff" stroke="#d6e1f0">
+      <rect x="12" y="12" width="264" height="144" rx="14"/>
+      <rect x="288" y="12" width="264" height="144" rx="14"/>
+      <rect x="564" y="12" width="264" height="144" rx="14"/>
+    </g>
+    <g fill="#e5efff">
+      <circle cx="42" cy="42" r="14"/>
+      <circle cx="318" cy="42" r="14"/>
+      <circle cx="594" cy="42" r="14"/>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="700" fill="#1359bd">
+      <text x="42" y="48">1</text>
+      <text x="318" y="48">2</text>
+      <text x="594" y="48">3</text>
+    </g>
+    <g font-size="17" font-weight="600" fill="#142338">
+      <text x="66" y="48">Выберите голос</text>
+      <text x="342" y="48">Покажите фразу</text>
+      <text x="618" y="48">Сверьте текст</text>
+    </g>
+    <circle cx="83" cy="82" r="9" fill="#0766db"/>
+    <circle cx="83" cy="82" r="4" fill="#fff"/>
+    <g font-size="17" fill="#273b55">
+      <text x="101" y="88">Qwen · Sohee</text>
+      <text x="420" y="88" text-anchor="middle">Проверка окна</text>
+      <text x="696" y="88" text-anchor="middle">«Проверка окна»</text>
+    </g>
+    <g fill="#075fc9">
+      <rect x="28" y="106" width="232" height="36" rx="9"/>
+      <rect x="304" y="106" width="232" height="36" rx="9"/>
+      <rect x="580" y="106" width="232" height="36" rx="9"/>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="600" fill="#fff">
+      <text x="144" y="130">Выбрать источник…</text>
+      <text x="420" y="130">Найти вывод Skydive</text>
+      <text x="696" y="130">Начать с логами</text>
+    </g>
+  </g>
+</svg>

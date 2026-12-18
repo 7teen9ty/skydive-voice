@@ -23,3 +23,5 @@ Previews/
 *.aiff
 *.pem
 *.key
+# MLX local checks and diagnostic recordings
+/MLX/Results/

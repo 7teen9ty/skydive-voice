@@ -5,8 +5,10 @@ umask 077
 ulimit -c 0
 if (( $# > 1 )); then exit 2; fi
 case "${1:-start}" in
-  help|--help|-h) echo "bash voice [start|list|timing|demo|test|build-output|output|test-output|test-windows|previews|help]"; exit 0 ;;
+  help|--help|-h) echo "bash voice [start|list|timing|demo|test|build-output|output|test-output|test-windows|previews|build-mlx|mlx|test-mlx|previews-mlx|help]"; exit 0 ;;
   build-output|output|test-output|test-windows|previews) exec /bin/bash ./Output/Build.command "$1" ;;
+  build-mlx|test-mlx|previews-mlx) exec /bin/bash ./MLX/Build.command "$1" ;;
+  mlx) exec /bin/bash ./MLX/Launch.command ;;
   test|start|list|timing|demo) ;;
   *) echo "См. bash voice help" >&2; exit 2 ;;
 esac
